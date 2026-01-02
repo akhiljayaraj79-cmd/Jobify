@@ -1,0 +1,17 @@
+{% extends 'base.html' %}  {# Replace with your base template if it's named differently #}
+
+{% block content %}
+  <h1>{{ job.title }}</h1>
+  <p><strong>Company:</strong> {{ job.company }}</p>
+  <p><strong>Location:</strong> {{ job.location }}</p>
+  <p><strong>Type:</strong> {{ job.job_type }}</p>
+  <p><strong>Description:</strong></p>
+  <div>{{ job.description|safe }}</div>
+  <a href="{{ job.application_link }}" target="_blank">
+    <button style="padding: 10px 20px; background-color: #007bff; color: white; border: none; border-radius: 5px;">
+      Apply Now
+    </button>
+  </a>
+  <br><br>
+  <a href="{% url 'home' %}">← Back to Job Listings</a>
+{% endblock %}

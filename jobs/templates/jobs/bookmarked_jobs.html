@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Bookmarked Jobs</h2>
+<div class="bookmarked-jobs-container">
+    {% for bookmark in bookmarks %}
+    <div class="job-tile">
+        <h3><a href="{% url 'job_detail' bookmark.job.id %}">{{ bookmark.job.title }}</a></h3>
+        <p><strong>Company:</strong> {{ bookmark.job.company }}</p>
+        <p><strong>Location:</strong> {{ bookmark.job.location }}</p>
+    </div>
+    </a>
+    {% empty %}
+    <p>No bookmarked jobs yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

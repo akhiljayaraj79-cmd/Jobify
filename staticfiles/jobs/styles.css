@@ -1,0 +1,37 @@
+/* Job listing container */
+.job-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 0px; /* Removed extra gap */
+}
+
+/* Job list (left side) */
+.job-list {
+    width: 10%;
+    padding-right: 15px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+/* Job tile design */
+.job-tile {
+    background-color: white;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.job-tile:hover {
+    background-color: #f1f1f1;
+}
+
+/* Job details (right side) */
+
+.job-details {
+    width: 10%;
+    padding: 15px;
+    background-color: white;
+    min-height: 300px;
+}

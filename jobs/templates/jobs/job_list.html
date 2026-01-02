@@ -1,0 +1,313 @@
+{% extends 'base.html' %} 
+
+{% block content %}
+{% load static %}
+<style>
+body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow-y: auto; /* Allow the body to scroll */
+        }
+
+.search-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin: 20px auto;
+        max-width: 700px;
+    }
+
+    /* Search box */
+    .search-box {
+        display: flex;
+        align-items: center;
+        background: #fff;
+        border: 1px solid #ccc;
+        border-radius: 25px;
+        padding: 10px;
+        width: 45%;
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Search icons */
+    .search-box i {
+        margin-right: 10px;
+        font-size: 16px;
+        color: #1a0069;
+    }
+
+    /* Input field */
+    .search-box input {
+        border: none;
+        outline: none;
+        font-size: 16px;
+        width: 100%;
+    }
+
+    /* Search Button */
+    .search-btn {
+        background-color: #1a0069;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        padding: 12px 20px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .search-btn:hover {
+        background-color: #58585b;
+    }
+
+
+    .job-container {
+        display: flex;
+        height: auto;
+    }
+
+    /* Job list on the left */
+    .job-list {
+    width: 23%;
+    padding: 0px;
+    box-sizing: border-box;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+
+    /* Job tile styling */
+    .job-tile {
+        padding: 10px;
+        border: 1px solid #c3c3c3;
+        margin: 0;
+        margin-bottom: 6px;
+        cursor: pointer;
+        background-color: #f8f9fa;
+        transition: background-color 0.3s, transform 0.2s;
+        border-radius: 5px;
+        overflow: auto; /* Prevent content overflow */
+}
+.job-tile h3 {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.job-tile p {
+    margin: 2px 0;
+    font-size: 14px;
+    color: #090909;
+}
+
+
+    .job-tile:hover {
+        background-color: #e3e3e3;
+        transform: scale(1.02);
+    }
+
+    /* Job details section */
+    .job-details {
+        width: 70%;
+        padding: 10px;
+        margin: 0;
+        border: 1px solid #aba6a6;
+        background-color: #fff;
+        min-height: 100px;
+        border-radius: 5px;
+        overflow-y: auto; /* Allow scrolling for overflow content */
+        max-height: 650px; /* Set a reasonable max height */
+    }
+    .job-details p {
+    margin: 4px 0; /* Reduce the top and bottom margin */
+    line-height: 1.2; /* Adjust the line height for tighter spacing */
+}
+.job-details h2 {
+    font-size: 25px; /* Adjust the font size */
+    margin: 8px 0; /* Reduce the top and bottom margin */
+    line-height: 1.2; /* Adjust the line height for tighter spacing */
+}
+    .selected-job {
+        background-color: #d4d1d1;
+        border-left: 4px solid #858080;
+    }
+    
+    .apply-btn {
+        display: inline-block;
+        margin-top: 5px;
+        margin-bottom: 10px;
+        padding: 10px 20px;
+        background-color: #007bff;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        transition: background-color 0.3s;
+    }
+
+    .apply-btn:hover {
+        background-color: #0056b3;
+    }
+    .job-info {
+    display: flex;
+    gap: 20px; /* Space between salary and job type */
+    margin-top: 10px; /* Space above the group */
+}
+.job-salary {
+    display: inline-block;
+    padding: 5px 10px;
+    background-color: #b1aeae; /* Light background color for salary */
+    border-radius: 5px;
+    font-size: 13px;
+    color: #353535;
+    font-weight: bold;
+}
+
+.job-type {
+    display: inline-block;
+    padding: 5px 10px;
+    background-color: #b1aeae; /* Light green background for job type */
+    border-radius: 5px;
+    font-size: 13px;
+    color: #353535;
+    font-weight: bold;
+}
+.bookmark-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #333;
+    text-decoration: none;
+}
+
+.bookmark-link i.fa-bookmark {
+    margin-right: 5px;
+}
+
+.bookmark-link:hover {
+    color: #007bff;
+}
+
+</style>
+
+<div class="search-container">
+    <!-- Job Title / Keyword Search -->
+    <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="jobSearch" placeholder="Job title, keywords, or company" onkeyup="searchJobs()">
+    </div>
+
+    <div class="search-box">
+        <i class="fas fa-map-marker-alt"></i>
+        <input type="text" id="locationSearch" placeholder="City or postcode" onkeyup="searchJobs()">
+    </div>
+
+    <!-- Search Button -->
+    <button class="search-btn" onclick="searchJobs()">Find Jobs</button>
+</div>
+
+<h2>Job Listings</h2>
+
+<!-- Main job display container -->
+<div class="job-container">
+    <!-- Left side: Job list -->
+    <div class="job-list" id="jobList">
+        {% for job in jobs %}
+        <div class="job-tile" data-title="{{ job.title }}" data-company="{{ job.company }}" data-location="{{ job.location }}" onclick="showJobDetails('{{ job.id }}', '{{ job.title|escapejs }}', '{{ job.company|escapejs }}', '{{ job.location|escapejs }}', '{{ job.salary|escapejs }}', '{{ job.job_type|escapejs }}', '{{ job.posted_date|timesince|escapejs }}', '{{ job.description|escapejs }}', '{{ job.application_link|escapejs }}')">
+            <h3 class="job-title">{{ job.title }}</h3>
+            <p>{{ job.company }}</p>
+            <p>{{ job.location }}</p>
+            <div class="job-info">
+                <span class="job-salary">{{ job.salary }}</span>
+                {% for type in job.job_type %}
+                <span class="job-type">{{ type }}</span>
+                {% endfor %}
+            </div>
+            <p>{{ job.posted_date|timesince }} ago</p>
+            <a href="{% url 'bookmark_job' job.id %}" class="bookmark-link">
+                <i class="fa fa-bookmark"></i>
+            </a>
+        </div>
+
+        
+
+        {% empty %}
+        <p>No jobs available at the moment.</p>
+        {% endfor %}
+    </div>
+
+    <!-- Right side: Job details -->
+    <div class="job-details" id="job-details" style="display: none;">
+    </div>
+</div>
+
+    
+
+<!-- JavaScript to update job details dynamically -->
+<script>
+    function showJobDetails(id, title, company, location, salary, jobType, posted, description, applicationLink) {
+        console.log('Job Details:', { id, title, company, location, salary, jobType, posted, description, applicationLink });
+
+        let jobDetails = document.getElementById("job-details");
+        let jobTiles = document.querySelectorAll(".job-tile");
+        jobTiles.forEach(tile => tile.classList.remove("selected-job"));
+
+        // Ensure event is defined
+        if (event && event.currentTarget) {
+            event.currentTarget.classList.add("selected-job");
+        }
+
+        jobDetails.style.display = "block";
+        jobDetails.innerHTML = `
+            <h2>${title}</h2>
+            <p>${company}<br>${location}</p>
+            <p>${salary} ,
+            ${jobType}</p>
+            ${applicationLink ? `<a href="${applicationLink}" target="_blank" class="apply-btn">Apply Now</a>` : ''}
+            <div><strong>Full job description</strong> ${description}</div>
+        `;
+        jobDetails.scrollTop = 0;
+    }
+
+    function searchJobs() {
+        let jobList = document.getElementById("jobList");
+        let jobs = jobList.getElementsByClassName("job-tile");
+        let jobSearch = document.getElementById("jobSearch").value.toLowerCase();
+        let locationSearch = document.getElementById("locationSearch").value.toLowerCase();
+        let firstVisibleJob = null;
+
+        for (let i = 0; i < jobs.length; i++) {
+            let job = jobs[i];
+            let title = job.getAttribute("data-title").toLowerCase();
+            let company = job.getAttribute("data-company").toLowerCase();
+            let location = job.getAttribute("data-location").toLowerCase();
+
+            if ((title.includes(jobSearch) || company.includes(jobSearch)) && location.includes(locationSearch)) {
+                job.style.display = "block";
+                if (!firstVisibleJob) {
+                    firstVisibleJob = job;
+                }
+            } else {
+                job.style.display = "none";
+            }
+        }
+
+        if (firstVisibleJob) {
+            firstVisibleJob.click();
+        } else {
+            let jobDetails = document.getElementById("job-details");
+            jobDetails.innerHTML = "<p>No jobs found.</p>";
+            jobDetails.style.display = "block";
+        }
+    }
+
+    window.onload = function() {
+        let firstJobTile = document.querySelector(".job-tile");
+        if (firstJobTile) {
+            firstJobTile.click();
+        }
+    }
+</script>
+
+{% endblock %}

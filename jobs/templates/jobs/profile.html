@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .profile-container {
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f9f9f9;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .profile-header {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .profile-header h2 {
+        font-size: 24px;
+        color: #333;
+    }
+
+    .profile-info {
+        margin-bottom: 20px;
+    }
+
+    .profile-info p {
+        font-size: 16px;
+        color: #555;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .form-actions button {
+        background-color: #4CAF50;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .form-actions button:hover {
+        background-color: #45a049;
+    }
+
+    .logout-btn {
+        color: #d9534f;
+        text-decoration: none;
+    }
+
+    .logout-btn:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="profile-container">
+    <div class="profile-header">
+        <h2>User Profile</h2>
+    </div>
+    <div class="profile-info">
+        <p><strong>Name:</strong> {{ user.name }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+    </div>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="job_title">Preferred Job Title:</label>
+            <input type="text" name="job_title" value="{{ user.profile.job_title }}">
+        </div>
+        <div class="form-group">
+            <label for="location">Location:</label>
+            <input type="text" name="location" value="{{ user.profile.location }}">
+        </div>
+        <div class="form-group">
+            <label for="job_type">Job Type:</label>
+            <select name="job_type">
+                <option value="full-time" {% if user.profile.job_type == 'full-time' %}selected{% endif %}>Full-Time</option>
+                <option value="part-time" {% if user.profile.job_type == 'part-time' %}selected{% endif %}>Part-Time</option>
+            </select>
+        </div>
+        <div class="form-actions">
+            <button type="submit">Update Profile</button>
+            <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,52 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+        <link rel="preload" href="{% static 'images/background.jpg' %}" as="image">
+        <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="left-panel">
+            <h2 class="create-title">Create Account</h2>
+            <div class="social-icons">
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-google"></i>
+                <i class="fab fa-linkedin-in"></i>
+            </div>
+            <p class="email-text">or use your email for registration:</p>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <i class="fas fa-user"></i>
+                    <input type="text" name="username" required>
+                </div>
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="password" required>                   
+                </div>
+                <button type="submit" class="btn sign-up-btn">Sign Up</button>            
+            </form>
+        </div>
+        <div class="right-panel">
+            
+            <h2 class="welcome-title">Welcome Back!</h2>
+    <p class="welcome-text">To keep connected with us please login with your personal info</p>
+    <button class="btn sign-in-btn" onclick="window.location.href='{% url 'login' %}'">Sign In</button>
+        </div>
+    </div>
+</body>
+</html>

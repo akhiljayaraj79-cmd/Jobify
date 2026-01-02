@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% load static %}
+
+<main>
+    <!-- Job Listings Section -->
+    <section class="job-list">
+        <h2>Jobs for You</h2>
+        <div class="jobs-container">
+            {% if jobs %}
+                <div class="job-items">
+                    {% for job in jobs %}
+                        <div class="job-item">
+                            <strong>{{ job.title }}</strong> at <em>{{ job.company }}</em>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="no-jobs">No jobs available at the moment.</p>
+            {% endif %}
+        </div>
+    </section>
+</main>
+
+{% endblock %}
