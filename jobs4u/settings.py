@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-6qrc499&%%#j#q=qarm%x65-@%nhgmxhreypgg5qhzj4ytz+jx
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['jobifyhome.onrender.com']
+ALLOWED_HOSTS = ['jobify-3urw.onrender.com']
 
 
 # Application definition
